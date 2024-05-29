@@ -35,4 +35,4 @@
 <!-- Related Issues, Stories or Tasks. -->
 
 /label ~bug ~refinement
-/title Draft: Bug Name
+/draft
