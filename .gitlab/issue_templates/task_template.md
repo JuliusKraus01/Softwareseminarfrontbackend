@@ -17,3 +17,5 @@
 
 ---
 <!-- Related Issues, Stories, Bugs or Tasks. -->
+
+/label ~task ~ready for development

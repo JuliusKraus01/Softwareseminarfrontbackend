@@ -11,3 +11,7 @@
 
 ---
 <!-- Link to related Stories, Bugs or tasks
+
+/draft
+/assign me
+/title: Draft: Merge: story / commit
