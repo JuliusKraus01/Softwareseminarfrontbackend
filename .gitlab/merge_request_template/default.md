@@ -14,4 +14,4 @@
 
 /draft
 /assign me
-/title: Draft: Merge: story / commit
+/draft

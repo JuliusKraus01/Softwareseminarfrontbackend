@@ -19,4 +19,3 @@
 <!-- Give a brief description on how the acceptance criteria can be verified. -->
 
 /label ~story ~refinement
-/title Draft: Feature Title
