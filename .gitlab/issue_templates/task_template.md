@@ -13,9 +13,7 @@
 ---
 <!-- List of criteria that need to be fulfilled by the implementation. -->
 
-### Relates to
-
----
-<!-- Related Issues, Stories, Bugs or Tasks. -->
+- [ ] New Code and Changes were documented in the wiki
+- [ ] Changes have been successfully tested
 
 /label ~task ~ready for development

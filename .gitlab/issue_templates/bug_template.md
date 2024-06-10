@@ -29,9 +29,4 @@
 <!-- Paste any relevant logs - please use code blocks (```) to format console output, logs, and code
  as it's tough to read otherwise. -->
 
-### Relates to
-
----
-<!-- Related Issues, Stories or Tasks. -->
-
 /label ~bug ~refinement

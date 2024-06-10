@@ -14,4 +14,3 @@
 
 /draft
 /assign me
-/draft
