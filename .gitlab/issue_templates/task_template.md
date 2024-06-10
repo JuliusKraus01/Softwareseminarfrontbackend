@@ -16,4 +16,4 @@
 - [ ] New Code and Changes were documented in the wiki
 - [ ] Changes have been successfully tested
 
-/label ~task ~ready for development
+/label ~task ~"ready for development"
