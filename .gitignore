@@ -1,0 +1,11 @@
+/.idea/
+/.gradle/
+/.kotlin/
+**/build
+/kotlin-js-store/
+/gradle/
+/coverage/
+/.nyc_output/
+/node_modules/
+/package.json
+/package-lock.json
