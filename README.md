@@ -15,7 +15,13 @@ sudo apt install gradle
 
 ### Build & Verify
 
-After cloning the repository, run the following in the project root directory to verify everything is working:
+After cloning the repository, run the following command in the project root directory to initialize the circomlib submodule, required to compile the circom-files:
+
+```bash
+git submodule update
+```
+
+When run the following in the project root directory to verify everything is working:
 
 ```bash
 ./gradlew check
