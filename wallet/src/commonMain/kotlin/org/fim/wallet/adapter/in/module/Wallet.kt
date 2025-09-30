@@ -24,7 +24,7 @@ import org.fim.wallet.application.port.out.ZKPProvider
 import org.fim.wallet.application.port.out.persistence.GenericCredentialRepository
 import org.fim.wallet.application.port.out.persistence.GenericPresentationRepository
 import org.fim.wallet.application.service.credential.*
-import org.fim.wallet.application.service.presentation.CreateAggregatedFlexibilityPresentationService
+import org.fim.wallet.application.service.presentation.CreatePresentationService
 import org.fim.wallet.application.service.presentation.PersistencePresentationService
 import org.fim.wallet.application.service.presentation.VerifyPresentationService
 import org.fim.wallet.domain.*
@@ -269,10 +269,11 @@ class Wallet private constructor(
 
     factory<IssueCredentialUseCase> { IssueCredentialService(get<EDDSASignatureProvider>()) }
 
-    factory<CreatePresentationUseCase> { CreateAggregatedFlexibilityPresentationService(get<ZKPProvider>()) }
+    factory<CreatePresentationUseCase> { CreatePresentationService(get<ZKPProvider>()) }
     factory<VerifyPresentationUseCase> { VerifyPresentationService(get<ZKPProvider>()) }
 
     single<GenericPresentationRepository<AggregatorPresentation>> { InMemoryGenericPresentationRepository<AggregatorPresentation>() }
+    single<PersistencePresentationUseCase<AggregatorPresentation>> { PersistencePresentationService(get<GenericPresentationRepository<AggregatorPresentation>>()) }
   }
 
   //endregion
@@ -388,7 +389,7 @@ class Wallet private constructor(
    * @return  `true` if the signature is valid for the given issuer, `false` otherwise
    */
   fun <T : Credential> verifyCredential(credential: T): Boolean {
-    val service: VerifyCredentialService = dependencies[typeOf<VerifyPresentationUseCase>()]
+    val service: VerifyCredentialService = dependencies[typeOf<VerifyCredentialUseCase>()]
     return service.verifyCredential(credential)
   }
   //endregion
@@ -615,7 +616,7 @@ inline fun <reified T: Credential> Wallet.registerCredential() = registerCredent
  *
  * @param T The type of the presentation that extends the base [VerifiablePresentation] class
  *
- * @see Wallet.registerCredential
+ * @see Wallet.registerPresentation
  * @see VerifiablePresentation
  */
 inline fun <reified T: VerifiablePresentation> Wallet.registerPresentation() = registerPresentation(T::class)

@@ -8,7 +8,7 @@ import kotlinx.serialization.json.JsonBuilder
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.encodeToJsonElement
 import org.fim.wallet.application.service.convertToBigInteger
-import org.fim.wallet.application.service.presentation.CreateAggregatedFlexibilityPresentationService
+import org.fim.wallet.application.service.presentation.CreatePresentationService
 import org.fim.wallet.domain.*
 import org.fim.wallet.domain.crypto.BinaryMerkleTree
 import org.fim.wallet.domain.crypto.HashableCreationExtras
@@ -22,7 +22,7 @@ import kotlin.uuid.Uuid
 
 /**
  * Generic Credential Interface that must be implemented by every Credential type.
- * It defines meta-data properties, those are shared by all credentials as well as generic serialization 
+ * It defines meta-data properties, those are shared by all credentials as well as generic serialization
  * and casting methods.
  *
  * For the serialization methods to work, implementations must override the properties, due to the limitation
@@ -98,9 +98,9 @@ abstract class Credential {
   /**
    * Auxiliary function to convert the meta-data properties of a credential to a [List] of [BigInteger]s.
    *
-   * The meta-data properties are those shared among all credential implementations: 
+   * The meta-data properties are those shared among all credential implementations:
    * id, issuer, holder, signature, timestamp and root
-   * 
+   *
    * @return a [List] of [BigInteger] encoding the meta-data properties of the credential
    */
   internal fun baseToBigIntegerList(): List<BigInteger> = listOf(
@@ -111,16 +111,16 @@ abstract class Credential {
       timestamp.toPoseidonHashable().hash(),
       this.root
     )
-  
+
   /**
    * Auxiliary function to convert the credential to an ordered list of [BigInteger]s.
    * This encodes all members to their hash value (e.g., specified in [extras]).
-   * 
-   * To encode complex properties into a format suitable for circuit inputs rather than a single hash value, 
+   *
+   * To encode complex properties into a format suitable for circuit inputs rather than a single hash value,
    * one can use the [toExtendedBigIntegerList] function.
    *
    * @return a [List] of [BigInteger] encoding the credential
-   * 
+   *
    * @see toExtendedBigIntegerList
    */
   internal open fun toBigIntegerList(): List<BigInteger> =
@@ -166,7 +166,7 @@ abstract class Credential {
   /**
    * Creates a [BinaryMerkleTree] from the credential's properties.
    * The tree is constructed from the ordered list of the credentials properties hashes specified in the [extras].
-   * 
+   *
    * The default values for the parameters are taken from the credential instance.
    * But can be overridden to create a [BinaryMerkleTree] of credential values before credential creation.
    *
@@ -203,7 +203,7 @@ abstract class Credential {
    * Auxiliary function to deal with limited metadata reflection in JS.
    * This function returns a List of all properties of this [Credential].
    *
-   * E.g., this is used in [CreateAggregatedFlexibilityPresentationService.fullPresentationOf] to map credential properties
+   * E.g., this is used in [CreatePresentationService.fullPresentationOf] to map credential properties
    *
    * Example of usage:
    * ```

@@ -17,12 +17,12 @@ import kotlin.reflect.KProperty
  * Example of usage:
  * ```
  * val extras = HashableCreationExtras(
- *     Credential::deviceId to deviceId.toPoseidonHashable(),
- *     Credential::timestamp to timestamp.toPoseidonHashable()
+ *     MyCredential::deviceId to deviceId.toPoseidonHashable(),
+ *     MyCredential::timestamp to timestamp.toPoseidonHashable()
  * )
  *
  * // This would cause a compile-time error as the value is not hashable by default
- * extras[Credential::someField] = SomeCostumeClass()  // Won't compile
+ * extras[MyCredential::someField] = SomeCostumeClass()  // Won't compile
  * ```
  *
  * @param H The type bound for stored values, must implement [Hashable]
@@ -49,7 +49,7 @@ class HashableCreationExtras<H : Hashable<out Any?, out Any>>(vararg from: Pair<
      *
      * Example of usage:
      * ```
-     * val deviceId = extras[Credential::deviceId] // Throws if deviceId is missing
+     * val deviceId = extras[MyCredential::deviceId] // Throws if deviceId is missing
      * ```
      *
      * @param key The property key for which to retrieve the value
@@ -70,7 +70,7 @@ class HashableCreationExtras<H : Hashable<out Any?, out Any>>(vararg from: Pair<
      *
      * Example of usage:
      * ```
-     * val optionalValue = extras.getOrNull(Credential::optionalField) // Returns null if not present
+     * val optionalValue = extras.getOrNull(MyCredential::optionalField) // Returns null if not present
      * ```
      *
      * @param key The property key for which to retrieve the value

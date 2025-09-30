@@ -123,7 +123,11 @@ actual class SnarkJSService internal constructor(
       return _instance ?: run {
 
         // TODO: require the .circom file to be placed in the same dir is inconvenient
-        val circomFiles = node.fs.readdirSync(BASE_DIR)
+
+        val circomFiles = try { node.fs.readdirSync(BASE_DIR) } catch (e: Error) {
+          val fs = js("require('fs')")
+          fs.readdirSync(BASE_DIR) as Array<String>
+        }
           .filter { it.endsWith(".circom") }
           .map { it.removeSuffix(".circom") }
 

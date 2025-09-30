@@ -19,7 +19,7 @@ class CreatePresentationServiceTest {
   @Test
   fun createAggregatorPresentation() = runTest(timeout = 600.seconds) {
     val zkpService = SnarkJSService.getInstance()
-    val service = CreateAggregatedFlexibilityPresentationService(zkpService)
+    val service = CreatePresentationService(zkpService)
 
     val n = 1
 
@@ -45,7 +45,7 @@ class CreatePresentationServiceTest {
   @Test
   fun verifyAggregatorPresentation() = runTest(timeout = 600.seconds) {
     val zkpService = SnarkJSService.getInstance()
-    val service = CreateAggregatedFlexibilityPresentationService(zkpService)
+    val service = CreatePresentationService(zkpService)
     var credentials = createRandomCredentialTrio()
 
 

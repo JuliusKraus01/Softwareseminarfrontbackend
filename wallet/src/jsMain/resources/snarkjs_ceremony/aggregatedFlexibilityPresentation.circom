@@ -21,13 +21,16 @@ template aggregatedFlexibilityPresentation(agentCount, deviceSpecificationDepth,
 
     signal output deviceSpecificationPublicKeys[agentCount][2];
     signal output prequalificationPublicKeys[agentCount][2];
+    signal output gridConnectionArea;
 
 
-    //Checking deviceSpecification Credential
+    //Checking deviceSpecification Credential integrity
     component deviceSpecificationTrees[agentCount];
     component deviceSpecificationSignatureVerifier[agentCount];
 
     for (var i = 0; i< agentCount; i++){
+
+        //re-building deviceSpecification Credential tree
         deviceSpecificationTrees[i] = hashTree(2,deviceSpecificationDepth);
 
         for (var j = 0; j < 3; j++){
@@ -64,16 +67,16 @@ template aggregatedFlexibilityPresentation(agentCount, deviceSpecificationDepth,
     for (var i = 0; i< agentCount; i++){
         prequalificationTrees[i] = hashTree(2,prequalificationDepth);
 
-        
+
         for (var j = 0; j < 3; j++){
             prequalificationTrees[i].values[j] <== prequalificationCredentials[i][j];
         }
         prequalificationTrees[i].values[3] <== prequalificationCredentials[i][4];
-        
+
         for (var j = 4; j < 7; j++){
             prequalificationTrees[i].values[j] <== prequalificationCredentials[i][j+2];
         }
-        
+
         for (var j = 7; j < prequalificationWidth; j++){
             prequalificationTrees[i].values[j] <== 19014214495641488759237505126948346942972912379615652741039992445865937985820;
         }
@@ -104,14 +107,16 @@ template aggregatedFlexibilityPresentation(agentCount, deviceSpecificationDepth,
         component consentSignatureVerifier2[agentCount];
 
         for (var i = 0; i< agentCount; i++){
+
+            //re-building consent Credential tree (without HEM signatures)
             consentTrees[i] = hashTree(2,consentDepth);
 
             for (var j = 0; j < 3; j++){
                 consentTrees[i].values[j] <== consentCredentials[i][j];
             }
-            
+
             consentTrees[i].values[3] <== consentCredentials[i][4];
-            
+
             for (var j = 4; j < 12; j++){
                 consentTrees[i].values[j] <== consentCredentials[i][j+2];
             }
@@ -119,9 +124,10 @@ template aggregatedFlexibilityPresentation(agentCount, deviceSpecificationDepth,
             for (var j = 12; j < consentWidth; j++){
                 consentTrees[i].values[j] <== 19014214495641488759237505126948346942972912379615652741039992445865937985820;
             }
-            
+
             consentTrees[i].root === consentCredentials[i][5];
 
+            //verifying consent Credential HEM-signature
             consentSignatureVerifier[i] = EdDSAPoseidonVerifier();
 
             consentSignatureVerifier[i].enabled <== 1;
@@ -133,18 +139,19 @@ template aggregatedFlexibilityPresentation(agentCount, deviceSpecificationDepth,
             consentSignatureVerifier[i].M <== consentTrees[i].root;
 
 
+            //re-building consent Credential tree (with HEM signatures)
             consentTrees2[i] = hashTree(2,consentDepth);
 
             for (var j = 0; j < 3; j++){
                 consentTrees2[i].values[j] <== consentCredentials[i][j];
             }
-            
+
             consentTrees2[i].values[3] <== consentCredentials[i][4];
-            
+
             for (var j = 4; j < 6; j++){
                 consentTrees2[i].values[j] <== consentCredentials[i][j+2];
             }
-            
+
             for (var j = 6; j < 11; j++){
                 consentTrees2[i].values[j] <== consentCredentials[i][j+3];
             }
@@ -154,6 +161,7 @@ template aggregatedFlexibilityPresentation(agentCount, deviceSpecificationDepth,
             }
 
 
+            //verifying consent Credential signature
             consentSignatureVerifier2[i] = EdDSAPoseidonVerifier();
 
             consentSignatureVerifier2[i].enabled <== 1;
@@ -186,6 +194,12 @@ template aggregatedFlexibilityPresentation(agentCount, deviceSpecificationDepth,
        deviceSpecificationCredentials[i][2] === consentCredentials[i][7];
    }
 
+    //ConsentForUsage is "FLEX"
+    //Prequalification is "FLEX"
+    for( var i = 0; i < agentCount; i++){
+        consentCredentials[i][11] === 12093093422125889691716787179872312759268893118944400500597376732005129433846;
+        prequalificationCredentials[i][7] === 12093093422125889691716787179872312759268893118944400500597376732005129433846;
+    }
 
     //calculating the total flexibilitygive
     signal aggregatedFlexibilityGive[agentCount];
@@ -225,6 +239,12 @@ template aggregatedFlexibilityPresentation(agentCount, deviceSpecificationDepth,
 
     timeframeOut[0] <== timeframe[0];
     timeframeOut[1] <== timeframe[1];
+
+    //same gridConnection area;
+    gridConnectionArea <== prequalificationCredentials[0][8];
+    for (var i = 1; i < agentCount; i++){
+        prequalificationCredentials[i][8] === prequalificationCredentials[i-1][8];
+    }
 }
 
 component main = aggregatedFlexibilityPresentation(1, 3, 3, 4);

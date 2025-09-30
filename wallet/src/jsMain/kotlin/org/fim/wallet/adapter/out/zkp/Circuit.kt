@@ -3,7 +3,6 @@ package org.fim.wallet.adapter.out.zkp
 import com.ionspin.kotlin.bignum.integer.BigInteger
 import kotlinx.coroutines.*
 import kotlinx.serialization.ExperimentalSerializationApi
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.decodeFromDynamic
 import kotlinx.serialization.json.encodeToDynamic
 import node.buffer.BufferEncoding
@@ -49,9 +48,18 @@ internal class Circuit(
 
   private val verificationKey: Deferred<VerificationKey> =
     GlobalScope.async(Dispatchers.Unconfined, start = CoroutineStart.LAZY) {
-      return@async if (existsSync("$circuitPath/${name}_vKey.json")) {
+      val exists =  try { existsSync("$circuitPath/${name}_vk.json") } catch (e: Exception) {
+        val fs = js("require('fs')")
+        fs.existsSync("$circuitPath/${name}_vk.json") as Boolean
+      }
+      return@async if (exists) {
         // found exported vKey
-        VerificationKey.fromJson(readFileSync("$circuitPath/${name}_vKey.json", BufferEncoding.utf8))
+        try {
+          VerificationKey.fromJson(readFileSync("$circuitPath/${name}_vKey.json", BufferEncoding.utf8))
+        } catch (e: Exception) {
+          val fs = js("require('fs')")
+          VerificationKey.fromJson(fs.readFileSync("$circuitPath/${name}_vKey.json", BufferEncoding.utf8))
+        }
       } else {
         // try to export the key and hold it in memory
         try {

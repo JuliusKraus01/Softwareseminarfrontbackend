@@ -13,6 +13,7 @@ plugins {
   kotlin("plugin.noarg")
   id("org.jetbrains.dokka")
   id("maven-publish")
+  id("dev.opensavvy.resources.producer") version "0.5.1"
 }
 
 dokka {
@@ -58,8 +59,7 @@ kotlin {
         }
       }
     }
-    binaries.library()
-    generateTypeScriptDefinitions()
+    binaries.executable()
   }
 
   if (System.getenv("DOKKA") == "true") jvm()
@@ -91,7 +91,6 @@ kotlin {
       implementation(npm("swagger-jsdoc", "6.2.8"))
       implementation(npm("swagger-ui-express", "4.6.3"))
       implementation(npm("body-parser", ">=2.2.0")) // or latest
-
     }
     jsTest.dependencies { }
     dependencies {
@@ -104,24 +103,25 @@ tasks.withType<Copy>().configureEach {
   duplicatesStrategy = DuplicatesStrategy.INCLUDE
 }
 
+tasks.named("jsProcessResources", ProcessResources::class) {
+  exclude("**/circomlib/**")
+  exclude("**/snarkjs_ceremony/circomlib/**")
+}
+
 publishing {
   repositories {
     // Zum Testen lokal veröffentlichen
     //mavenLocal()
-    repositories {
-      maven {
-        url = uri("https://gitlab.cc-asp.fraunhofer.de/api/v4/projects/64448/packages/maven")
-        credentials(HttpHeaderCredentials::class) {
-          name =  if (System.getenv("CI") == "true") "Job-Token" else "Private-Token"
-          value = if (System.getenv("CI") == "true") System.getenv("CI_JOB_TOKEN")
-            else findProperty("gitLabPrivateToken") as String? // the variable resides in $GRADLE_USER_HOME/gradle.properties
-        }
-        authentication {
-          create("header", HttpHeaderAuthentication::class)
-        }
+    maven {
+      url = uri("https://gitlab.cc-asp.fraunhofer.de/api/v4/projects/64448/packages/maven")
+      credentials(HttpHeaderCredentials::class) {
+        name =  if (System.getenv("CI") == "true") "Job-Token" else "Private-Token"
+        value = if (System.getenv("CI") == "true") System.getenv("CI_JOB_TOKEN")
+        else findProperty("gitLabPrivateToken") as String? // the variable resides in $GRADLE_USER_HOME/gradle.properties
+      }
+      authentication {
+        create("header", HttpHeaderAuthentication::class)
       }
     }
-
   }
 }
-
