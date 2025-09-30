@@ -10,10 +10,10 @@ package org.fim.wallet.adapter.out.zkp
  * after execution. One call at the end of execution is fine. Multiple calls, even in between proof generations, are also
  * possible but not recommended due to possible performance cuts.
  */
-internal suspend fun terminateSnarkJS() {
+suspend fun terminateSnarkJS() {
   js.globals.globalThis.curve_bn128.terminate()
 }
 
-internal suspend fun asyncTerminateSnarkJS() {
+suspend fun asyncTerminateSnarkJS() {
   js.globals.globalThis.curve_bn128.terminate().await()
 }

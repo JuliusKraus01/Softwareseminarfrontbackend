@@ -1,6 +1,7 @@
 package org.fim.wallet.adapter.`in`.module
 
 import com.ionspin.kotlin.bignum.integer.BigInteger
+import createRandomCredentialTrio
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.GlobalScope
@@ -8,13 +9,17 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.test.runTest
 import org.fim.wallet.adapter.out.signature.EDDSASignatureService
 import org.fim.wallet.application.port.`in`.credential.IssueCredentialUseCase
+import org.fim.wallet.application.service.convertToBigInteger
 import org.fim.wallet.application.service.credential.IssueCredentialService
 import org.fim.wallet.application.service.credential.NoSuchCredentialException
+import org.fim.wallet.domain.MutableCreationExtras
 import org.fim.wallet.domain.Timestamp
 import org.fim.wallet.domain.credential.*
 import org.fim.wallet.domain.crypto.HashableCreationExtras
+import org.fim.wallet.domain.poseidon.PoseidonHash
 import org.fim.wallet.domain.poseidon.PoseidonHashable
 import org.fim.wallet.domain.poseidon.toPoseidonHashable
+import org.fim.wallet.domain.presentation.AggregatorPresentation
 import randomConsentCredential
 import randomDeviceSpecificationCredential
 import randomPrequalificationCredential
@@ -131,6 +136,30 @@ class WalletTest {
     assertEquals(wallet.publicKey, consentCredential.issuer)
   }
 
+
+  @Test
+  fun verifyCredential() = runTest {
+    val wallet = defaultWallet.await()
+    val eddsa = EDDSASignatureService()
+    val (_, holder) = eddsa.keyPair()
+    val (hemPrivate, hemPublic) = eddsa.keyPair()
+    val tstart = Timestamp.random()
+
+    val consentExtras = HashableCreationExtras(
+      ConsentCredential::deviceID to BigInteger(11).toPoseidonHashable(),
+      ConsentCredential::consentForUsage to PrequalificationTypes.FLEX.toPoseidonHashable(),
+      ConsentCredential::tStart to Timestamp(0).toPoseidonHashable(),
+      ConsentCredential::tEnd to Timestamp(15).toPoseidonHashable(),
+      ConsentCredential::hemIssuer to hemPublic.toPoseidonHashable(),
+      ConsentCredential::hemSignature to randomSignature().toPoseidonHashable(),
+      ConsentCredential::flexibilityGive to BigInteger(43).toPoseidonHashable(),
+      ConsentCredential::flexibilityReceive to BigInteger(3).toPoseidonHashable(),
+    )
+    val consentCredential = wallet.issueCredential<ConsentCredential>(holder, consentExtras,hemPrivate)
+
+    assertTrue(wallet.verifyCredential(consentCredential))
+  }
+
   @Test
   fun deleteCredential() = runTest {
     val wallet = defaultWallet.await()
@@ -161,5 +190,112 @@ class WalletTest {
 
     wallet.deleteCredential<ConsentCredential>(consentCredential.id)
     assertEquals(deviceSpecificationsCredential, wallet.getCredential(consentCredential.id))
+  }
+
+
+
+  @Test
+  fun createPresentation() = runTest {
+    val wallet = defaultWallet.await()
+    val eddsa = EDDSASignatureService()
+    val (_, holder) = eddsa.keyPair()
+
+
+    val credentials = createRandomCredentialTrio()
+    val creationExtras = MutableCreationExtras(
+      AggregatorPresentation::tStart to BigInteger.ZERO,
+      AggregatorPresentation::tEnd to BigInteger.ONE
+    )
+
+    val presentation: AggregatorPresentation = wallet.createPresentation(credentials,creationExtras)
+
+  }
+
+
+  @Test
+  fun verifyPresentation() = runTest {
+    val wallet = defaultWallet.await()
+    val eddsa = EDDSASignatureService()
+    val (_, holder) = eddsa.keyPair()
+
+
+    val credentials = createRandomCredentialTrio()
+    val creationExtras = MutableCreationExtras(
+      AggregatorPresentation::tStart to BigInteger.ZERO,
+      AggregatorPresentation::tEnd to BigInteger.ONE
+    )
+
+    val presentation: AggregatorPresentation = wallet.createPresentation(credentials,creationExtras)
+
+    assertTrue(wallet.verifyPresentation(presentation))
+  }
+
+
+  @Test
+  fun storePresentation() = runTest {
+    val wallet = defaultWallet.await()
+    val eddsa = EDDSASignatureService()
+    val (_, holder) = eddsa.keyPair()
+
+
+    val credentials = createRandomCredentialTrio()
+    val creationExtras = MutableCreationExtras(
+      AggregatorPresentation::tStart to BigInteger.ZERO,
+      AggregatorPresentation::tEnd to BigInteger.ONE
+    )
+
+    val presentation: AggregatorPresentation = wallet.createPresentation(credentials,creationExtras)
+
+    wallet.storePresentation(presentation)
+    assertEquals(wallet.getAllPresentations<AggregatorPresentation>().size,1)
+  }
+
+
+  @Test
+  fun getPresentation() = runTest {
+    val wallet = defaultWallet.await()
+    val eddsa = EDDSASignatureService()
+    val (_, holder) = eddsa.keyPair()
+
+
+    val credentials = createRandomCredentialTrio()
+    val creationExtras = MutableCreationExtras(
+      AggregatorPresentation::tStart to BigInteger.ZERO,
+      AggregatorPresentation::tEnd to BigInteger.ONE
+    )
+
+    val presentation: AggregatorPresentation = wallet.createPresentation(credentials,creationExtras)
+    val presentationId = PoseidonHash().digest(presentation.id.convertToBigInteger())
+    wallet.storePresentation(presentation)
+
+    val presentation2: AggregatorPresentation = wallet.getPresentation(presentationId)!!
+    assertEquals(presentation,presentation2)
+  }
+
+
+  @Test
+  fun deletePresentation() = runTest {
+    val wallet = defaultWallet.await()
+    val eddsa = EDDSASignatureService()
+    val (_, holder) = eddsa.keyPair()
+
+
+    val credentials = createRandomCredentialTrio()
+    val creationExtras = MutableCreationExtras(
+      AggregatorPresentation::tStart to BigInteger.ZERO,
+      AggregatorPresentation::tEnd to BigInteger.ONE
+    )
+
+    val presentation: AggregatorPresentation = wallet.createPresentation(credentials,creationExtras)
+    val presentationId = PoseidonHash().digest(presentation.id.convertToBigInteger())
+    wallet.storePresentation(presentation)
+
+    wallet.storePresentation(presentation)
+    assertEquals(wallet.getAllPresentations<AggregatorPresentation>().size,1)
+
+    wallet.deletePresentation<AggregatorPresentation>(presentationId)
+
+    assertEquals(wallet.getAllPresentations<AggregatorPresentation>().size,0)
+
   }
 }

@@ -8,7 +8,11 @@ import node.fs.existsSync
  * This is a JS specific implementation due to the usage of [node.fs.existsSync].
  */
 inline fun requireFile(path: String, lazyMessage: () -> Any) {
-  if (!existsSync(path)) {
+  val exists = try { existsSync(path) } catch (e: Throwable) {
+    val fs = js("require('fs')")
+    fs.existsSync(path) as Boolean
+  }
+  if (!exists) {
     val message = lazyMessage()
     throw FileNotFoundException(message.toString())
   }

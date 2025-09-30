@@ -50,6 +50,48 @@ data class BinaryMerkleTree(var leaves: Array<PoseidonHashable<*>>) {
      */
     fun root(): BigInteger = data.last()
 
+    /**
+     * Creates a [BinaryMerkleProof] for the element at 'index'.
+     *
+     * @return [BinaryMerkleProof] for the element at 'index'.
+     */
+    fun createMerkleProof(index: Int): BinaryMerkleProof{
+
+        if (leaves.size <= index) {
+            throw IndexOutOfBoundsException("Leave index out of bounds!")
+        }
+
+        val lemma = mutableListOf<BigInteger>()
+        val path = List(depth) { i -> (index shr i) and 1 == 1 }
+
+        var offset = 0
+        var pos = index
+        var width = leaves.size
+
+        for(i in 0..<depth){
+            lemma.add(if (path[i]) data[offset+pos-1] else data[offset+pos+1])
+            pos = pos shr 1
+            offset += width
+            width = width shr 1
+        }
+
+        lemma.add(root())
+
+        return BinaryMerkleProof(leaves[index], lemma, path)
+    }
+
+    /**
+     * Verifies a [BinaryMerkleProof] and checks that it is connected to this [BinaryMerkleTree].
+     *
+     * @return [Boolean] corresponding to the validity of the [BinaryMerkleProof]
+     */
+    fun verifyMerkleProof(proof: BinaryMerkleProof): Boolean{
+        if (proof.subject != leaves[proof.index()] || proof.root() != root()){
+            return false
+        }
+
+        return proof.verify()
+    }
 
     override fun equals(other: Any?): Boolean {
         return other is BinaryMerkleTree && other.root() == root()
@@ -67,8 +109,10 @@ data class BinaryMerkleTree(var leaves: Array<PoseidonHashable<*>>) {
          * @param   depth       depth of the target [BinaryMerkleTree]
          */
         fun padLeaves(leaves: Array<PoseidonHashable<*>>, depth: Int) =
-            leaves+Array(
-                (2.0).pow(depth).toInt() - leaves.size
-            ) { PoseidonHashable(BigInteger.ZERO, {v: BigInteger -> PoseidonHashable.poseidonHasher.digest(v)}) }
+            leaves + Array((2.0).pow(depth).toInt() - leaves.size) {
+                PoseidonHashable(BigInteger.ZERO) { v: BigInteger ->
+                    PoseidonHashable.poseidonHasher.digest(v)
+                }
+            }
     }
 }

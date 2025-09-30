@@ -3,6 +3,7 @@
 package org.fim.wallet.domain.presentation
 
 import com.ionspin.kotlin.bignum.integer.BigInteger
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.UseSerializers
 import org.fim.wallet.domain.CreationExtras
@@ -29,6 +30,7 @@ import kotlin.uuid.Uuid
  * @property tEnd                       the end of the timeframe (required in CreationExtra)
  */
 @Serializable
+@SerialName("AggregatorPresentation")
 class AggregatorPresentation internal constructor(
   override val publicSignals: List<BigInteger>,
   override val proof: Proof,
