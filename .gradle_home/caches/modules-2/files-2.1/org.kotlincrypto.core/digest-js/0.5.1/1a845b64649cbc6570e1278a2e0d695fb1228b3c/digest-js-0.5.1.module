@@ -1,0 +1,127 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../digest/0.5.1/digest-0.5.1.module",
+    "group": "org.kotlincrypto.core",
+    "module": "digest",
+    "version": "0.5.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.6"
+    }
+  },
+  "variants": [
+    {
+      "name": "jsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-dom-api-compat",
+          "version": {
+            "requires": "1.9.23"
+          }
+        },
+        {
+          "group": "org.kotlincrypto.core",
+          "module": "common",
+          "version": {
+            "requires": "0.5.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "1.9.23"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "digest-js-0.5.1.klib",
+          "url": "digest-js-0.5.1.klib",
+          "size": 20579,
+          "sha512": "1dc31017cff9b2bdfbe502bf1043d13de921f05ad123f633cf41aea74200fe4b004fe6b272936080ecc54bf8f5dcf6eeba29aff0f4c56dbc38e19b67e955bad2",
+          "sha256": "b8a094db26ade1ec09b1bddc9546833dfeb834162a7e657234aac3b1f9bbeb87",
+          "sha1": "94fffb45db4a37782a9edf2c355030806acabf1e",
+          "md5": "58963dd1bc12f59ca145a0743d0f6379"
+        }
+      ]
+    },
+    {
+      "name": "jsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-dom-api-compat",
+          "version": {
+            "requires": "1.9.23"
+          }
+        },
+        {
+          "group": "org.kotlincrypto.core",
+          "module": "common",
+          "version": {
+            "requires": "0.5.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "1.9.23"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "digest-js-0.5.1.klib",
+          "url": "digest-js-0.5.1.klib",
+          "size": 20579,
+          "sha512": "1dc31017cff9b2bdfbe502bf1043d13de921f05ad123f633cf41aea74200fe4b004fe6b272936080ecc54bf8f5dcf6eeba29aff0f4c56dbc38e19b67e955bad2",
+          "sha256": "b8a094db26ade1ec09b1bddc9546833dfeb834162a7e657234aac3b1f9bbeb87",
+          "sha1": "94fffb45db4a37782a9edf2c355030806acabf1e",
+          "md5": "58963dd1bc12f59ca145a0743d0f6379"
+        }
+      ]
+    },
+    {
+      "name": "jsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "files": [
+        {
+          "name": "digest-js-0.5.1-sources.jar",
+          "url": "digest-js-0.5.1-sources.jar",
+          "size": 8466,
+          "sha512": "fff9787a3493f52bc29179c7a1a70e40c1720f4599b5667ba0571578744e78b7eae6a2f3cbc746d63a4844eb27e3bf838ae5a6a673ab5195023875b4f51d76ba",
+          "sha256": "6feed0a8cd154b36555d161862f07376250bada66c4dd90358c44a99159edb12",
+          "sha1": "593a26356d5d6c9f49da933e5a0f502474c39fc9",
+          "md5": "0e63ced366c139fe3fbad6a06701799d"
+        }
+      ]
+    }
+  ]
+}

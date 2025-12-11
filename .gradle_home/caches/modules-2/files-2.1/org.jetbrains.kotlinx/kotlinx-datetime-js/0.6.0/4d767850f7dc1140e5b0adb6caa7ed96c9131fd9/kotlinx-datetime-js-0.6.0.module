@@ -1,0 +1,127 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../kotlinx-datetime/0.6.0/kotlinx-datetime-0.6.0.module",
+    "group": "org.jetbrains.kotlinx",
+    "module": "kotlinx-datetime",
+    "version": "0.6.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.0.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "jsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-dom-api-compat",
+          "version": {
+            "requires": "1.9.21"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-core",
+          "version": {
+            "requires": "1.6.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "1.9.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "kotlinx-datetime-js-0.6.0.klib",
+          "url": "kotlinx-datetime-js-0.6.0.klib",
+          "size": 543883,
+          "sha512": "2bb7e7db165dda580cbbb27f9d85ab0ed31e3df107ec74a38c59c4a3ae2e79a6cfaba9ca2ae3d238f09f356afb42248fa74f77f5c65a98329396c56224fa09af",
+          "sha256": "081925e488688a7be11aa00fff20bb5678a4e0c89bf3b92b9338d0cb041194ac",
+          "sha1": "12badb635a405f5be33850fef55005681598be13",
+          "md5": "84419867d529857952d56cc96ecb228f"
+        }
+      ]
+    },
+    {
+      "name": "jsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-dom-api-compat",
+          "version": {
+            "requires": "1.9.21"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-core",
+          "version": {
+            "requires": "1.6.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "1.9.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "kotlinx-datetime-js-0.6.0.klib",
+          "url": "kotlinx-datetime-js-0.6.0.klib",
+          "size": 543883,
+          "sha512": "2bb7e7db165dda580cbbb27f9d85ab0ed31e3df107ec74a38c59c4a3ae2e79a6cfaba9ca2ae3d238f09f356afb42248fa74f77f5c65a98329396c56224fa09af",
+          "sha256": "081925e488688a7be11aa00fff20bb5678a4e0c89bf3b92b9338d0cb041194ac",
+          "sha1": "12badb635a405f5be33850fef55005681598be13",
+          "md5": "84419867d529857952d56cc96ecb228f"
+        }
+      ]
+    },
+    {
+      "name": "jsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "files": [
+        {
+          "name": "kotlinx-datetime-js-0.6.0-sources.jar",
+          "url": "kotlinx-datetime-js-0.6.0-sources.jar",
+          "size": 127607,
+          "sha512": "312a43cd4e20abad3a502ac1340cdc0e94ee1d22d5715507325a4d2df2be05ad37264d48314489c97735ed58331dec7b8dda49f933f050f8c0a2c4c980d04270",
+          "sha256": "16a5d3a30da41ff6788270dceb904808d14c7660a563eb7a9c00b337553bdbda",
+          "sha1": "1b586eaedef347ad535469b4be9417b7301e8d08",
+          "md5": "1d8ab18d320b8abcfb5e5b3ee2532d2e"
+        }
+      ]
+    }
+  ]
+}

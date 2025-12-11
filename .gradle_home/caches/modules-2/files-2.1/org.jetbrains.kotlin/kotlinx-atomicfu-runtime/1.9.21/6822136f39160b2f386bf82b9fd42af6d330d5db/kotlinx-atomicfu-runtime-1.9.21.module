@@ -1,0 +1,87 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.jetbrains.kotlin",
+    "module": "kotlinx-atomicfu-runtime",
+    "version": "1.9.21",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.2.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "jsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "files": [
+        {
+          "name": "kotlinx-atomicfu-runtime-1.9.21.klib",
+          "url": "kotlinx-atomicfu-runtime-1.9.21.klib",
+          "size": 8429,
+          "sha512": "a7dc546bc7dd3389e521a57e83e998d28c9f485c6f6ba3e985cfe5cdcb8446df9dc6d6127abd1953c6167e15d8b639fa707c6ead6ce56652ed445bb9c94096f0",
+          "sha256": "8f3a3b27df562f0b00818c50ec524e5c3e9228518187cb74ebb17e1d18a954c3",
+          "sha1": "373f8846d435f6e7f77453cefbb97c548ae4781e",
+          "md5": "752cf85d518318ddc612b63ac34f1c13"
+        }
+      ]
+    },
+    {
+      "name": "jsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "files": [
+        {
+          "name": "kotlinx-atomicfu-runtime-1.9.21.klib",
+          "url": "kotlinx-atomicfu-runtime-1.9.21.klib",
+          "size": 8429,
+          "sha512": "a7dc546bc7dd3389e521a57e83e998d28c9f485c6f6ba3e985cfe5cdcb8446df9dc6d6127abd1953c6167e15d8b639fa707c6ead6ce56652ed445bb9c94096f0",
+          "sha256": "8f3a3b27df562f0b00818c50ec524e5c3e9228518187cb74ebb17e1d18a954c3",
+          "sha1": "373f8846d435f6e7f77453cefbb97c548ae4781e",
+          "md5": "752cf85d518318ddc612b63ac34f1c13"
+        }
+      ]
+    },
+    {
+      "name": "commonFakeApiElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.platform.type": "common"
+      }
+    },
+    {
+      "name": "jsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "files": [
+        {
+          "name": "kotlinx-atomicfu-runtime-1.9.21-sources.jar",
+          "url": "kotlinx-atomicfu-runtime-1.9.21-sources.jar",
+          "size": 1288,
+          "sha512": "0bfce30f35bf4ac4df3238285094d34f7e43cde6742c3c7396f16af76495439ccfea10d32feafd83674ffde3a589e1c50d8f01e16e41043019ad554cdfcce791",
+          "sha256": "f0987da87eb5fee8dc8ac01ed990a6d1b2cfbddfa949151353db1846ec0f4c60",
+          "sha1": "6fb9bf68bff745af9c20a8140ca0b0af56c48df7",
+          "md5": "c1d38e636af2354df6e755a1d9cfa48f"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../kotlin-js/1.0.0-pre.814/kotlin-js-1.0.0-pre.814.module",
+    "group": "org.jetbrains.kotlin-wrappers",
+    "module": "kotlin-js",
+    "version": "1.0.0-pre.814",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.10.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "jsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "kotlin-js-js-1.0.0-pre.814.klib",
+          "url": "kotlin-js-js-1.0.0-pre.814.klib",
+          "size": 403921,
+          "sha512": "2b63389c12b0cd6e7e5db91873a278ed3a72c2739d18d934f379107aec04fec0a32241b6059e77c53469b41171d0a620bfb9ebe8e25617c6b133c857f0908b39",
+          "sha256": "caa5cf52d469e06f70031b9c3edfc9fafcca5e2f87dd3c2e4f4e589db25273e3",
+          "sha1": "66e4563dcf5aba9ffed447594909df5269e22ffc",
+          "md5": "d35bd5ba8de8a980839478db47163cc9"
+        }
+      ]
+    },
+    {
+      "name": "jsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-js-plain-objects"
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.9.0"
+          }
+        },
+        {
+          "group": "io.github.turansky.seskar",
+          "module": "seskar-core",
+          "version": {
+            "requires": "3.41.0"
+          }
+        },
+        {
+          "group": "io.github.turansky.seskar",
+          "module": "seskar-react",
+          "version": {
+            "requires": "3.41.0"
+          }
+        }
+      ],
+      "dependencyConstraints": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-js-plain-objects",
+          "version": {
+            "requires": "2.0.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "kotlin-js-js-1.0.0-pre.814.klib",
+          "url": "kotlin-js-js-1.0.0-pre.814.klib",
+          "size": 403921,
+          "sha512": "2b63389c12b0cd6e7e5db91873a278ed3a72c2739d18d934f379107aec04fec0a32241b6059e77c53469b41171d0a620bfb9ebe8e25617c6b133c857f0908b39",
+          "sha256": "caa5cf52d469e06f70031b9c3edfc9fafcca5e2f87dd3c2e4f4e589db25273e3",
+          "sha1": "66e4563dcf5aba9ffed447594909df5269e22ffc",
+          "md5": "d35bd5ba8de8a980839478db47163cc9"
+        }
+      ]
+    },
+    {
+      "name": "jsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "files": [
+        {
+          "name": "kotlin-js-js-1.0.0-pre.814-sources.jar",
+          "url": "kotlin-js-js-1.0.0-pre.814-sources.jar",
+          "size": 137901,
+          "sha512": "443748059cfa1bfa9f10efae81d12b240b157de9145c53b7e19f5753efc1ba6b1e183f46cb91bb23af153e869f704b926dde1394236da18101f8599ff82638d1",
+          "sha256": "6b4bcbd35f9da751d83682cd2cf47fba980504ed0ee7c1dd26e998a023b4ee2b",
+          "sha1": "9d68d4457683f04d4528ec86200042a6171378d3",
+          "md5": "ebf5eed0fc100a4e6a3115733be785e6"
+        }
+      ]
+    }
+  ]
+}

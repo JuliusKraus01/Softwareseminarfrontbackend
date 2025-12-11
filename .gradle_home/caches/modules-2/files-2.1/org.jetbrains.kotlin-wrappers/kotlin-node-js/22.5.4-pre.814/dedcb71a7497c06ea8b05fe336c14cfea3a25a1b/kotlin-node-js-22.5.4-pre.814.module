@@ -1,0 +1,157 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../kotlin-node/22.5.4-pre.814/kotlin-node-22.5.4-pre.814.module",
+    "group": "org.jetbrains.kotlin-wrappers",
+    "module": "kotlin-node",
+    "version": "22.5.4-pre.814",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.10.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "jsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin-wrappers",
+          "module": "kotlin-js",
+          "version": {
+            "requires": "1.0.0-pre.814"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin-wrappers",
+          "module": "kotlin-web",
+          "version": {
+            "requires": "1.0.0-pre.814"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "kotlin-node-js-22.5.4-pre.814.klib",
+          "url": "kotlin-node-js-22.5.4-pre.814.klib",
+          "size": 2010262,
+          "sha512": "740e564a48cbc1c432d02691d290473d57a7321ed51270a9ce1a836d470480d79f4f5f6aeed33498b64c996d072d5fdee17969249230873138673b5ff3822938",
+          "sha256": "ddb4bb09a2704936122acdb9f5d7f0c015e6220184ce4b98d9bddb70f1345cf3",
+          "sha1": "8f595bc102e587ba978585a51a31aa3dcb89f21a",
+          "md5": "90efcad2a9cf86de96e91c290d06e2c9"
+        }
+      ]
+    },
+    {
+      "name": "jsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-js-plain-objects"
+        },
+        {
+          "group": "org.jetbrains.kotlin-wrappers",
+          "module": "kotlin-js",
+          "version": {
+            "requires": "1.0.0-pre.814"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin-wrappers",
+          "module": "kotlin-web",
+          "version": {
+            "requires": "1.0.0-pre.814"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.20"
+          }
+        },
+        {
+          "group": "io.github.turansky.seskar",
+          "module": "seskar-core",
+          "version": {
+            "requires": "3.41.0"
+          }
+        },
+        {
+          "group": "io.github.turansky.seskar",
+          "module": "seskar-react",
+          "version": {
+            "requires": "3.41.0"
+          }
+        }
+      ],
+      "dependencyConstraints": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-js-plain-objects",
+          "version": {
+            "requires": "2.0.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "kotlin-node-js-22.5.4-pre.814.klib",
+          "url": "kotlin-node-js-22.5.4-pre.814.klib",
+          "size": 2010262,
+          "sha512": "740e564a48cbc1c432d02691d290473d57a7321ed51270a9ce1a836d470480d79f4f5f6aeed33498b64c996d072d5fdee17969249230873138673b5ff3822938",
+          "sha256": "ddb4bb09a2704936122acdb9f5d7f0c015e6220184ce4b98d9bddb70f1345cf3",
+          "sha1": "8f595bc102e587ba978585a51a31aa3dcb89f21a",
+          "md5": "90efcad2a9cf86de96e91c290d06e2c9"
+        }
+      ]
+    },
+    {
+      "name": "jsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "files": [
+        {
+          "name": "kotlin-node-js-22.5.4-pre.814-sources.jar",
+          "url": "kotlin-node-js-22.5.4-pre.814-sources.jar",
+          "size": 1065118,
+          "sha512": "7ad0c22014dbe958d34b071be07cb2eca9849395ed95fe303d1e6560f762557be550a06755e9e8f541e2a47f0869d75fcd8cde6c47fa0f3c1d336f0d9bfdf2b7",
+          "sha256": "b146192389f67ed231dbfbc90123c83b6ee34918bd97e10d2184434cbdea52c3",
+          "sha1": "759c0f52df0542fc8d625924efe38757ae0ea799",
+          "md5": "0ef3e4b51d57dcfec4618bfd38f47aa2"
+        }
+      ]
+    }
+  ]
+}

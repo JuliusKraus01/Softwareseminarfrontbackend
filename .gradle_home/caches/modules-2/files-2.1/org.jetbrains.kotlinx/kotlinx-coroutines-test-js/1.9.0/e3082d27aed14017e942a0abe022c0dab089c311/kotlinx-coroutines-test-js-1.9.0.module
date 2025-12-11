@@ -1,0 +1,151 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../kotlinx-coroutines-test/1.9.0/kotlinx-coroutines-test-1.9.0.module",
+    "group": "org.jetbrains.kotlinx",
+    "module": "kotlinx-coroutines-test",
+    "version": "1.9.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.5"
+    }
+  },
+  "variants": [
+    {
+      "name": "jsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "atomicfu-js",
+          "version": {
+            "requires": "0.25.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-dom-api-compat",
+          "version": {
+            "requires": "2.0.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.9.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "kotlinx-coroutines-test-js-1.9.0.klib",
+          "url": "kotlinx-coroutines-test-js-1.9.0.klib",
+          "size": 78039,
+          "sha512": "8121768868c710d8535c62ee541448934508d29581bc44f4ec7e3c0c765595181729e6d54f2608434aae1a62b0abf313ea90ebb64f525ab24e7b4ba07aafcc83",
+          "sha256": "38ca267128b6cd8066ee2b9202cdb4da3c459b8fb8029ee1ed537159fa39ad92",
+          "sha1": "db6536d3eeb5f7111180a9b3173f4bd379a6fe3c",
+          "md5": "32667a9cbde1c96eee2e964217f89e28"
+        }
+      ]
+    },
+    {
+      "name": "jsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlinx-atomicfu-runtime",
+          "version": {
+            "requires": "2.0.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "atomicfu-js",
+          "version": {
+            "requires": "0.25.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-dom-api-compat",
+          "version": {
+            "requires": "2.0.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.9.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "kotlinx-coroutines-test-js-1.9.0.klib",
+          "url": "kotlinx-coroutines-test-js-1.9.0.klib",
+          "size": 78039,
+          "sha512": "8121768868c710d8535c62ee541448934508d29581bc44f4ec7e3c0c765595181729e6d54f2608434aae1a62b0abf313ea90ebb64f525ab24e7b4ba07aafcc83",
+          "sha256": "38ca267128b6cd8066ee2b9202cdb4da3c459b8fb8029ee1ed537159fa39ad92",
+          "sha1": "db6536d3eeb5f7111180a9b3173f4bd379a6fe3c",
+          "md5": "32667a9cbde1c96eee2e964217f89e28"
+        }
+      ]
+    },
+    {
+      "name": "jsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "files": [
+        {
+          "name": "kotlinx-coroutines-test-js-1.9.0-sources.jar",
+          "url": "kotlinx-coroutines-test-js-1.9.0-sources.jar",
+          "size": 26161,
+          "sha512": "156ce326c1a26dde06a4c0f9e999a0f6ebb9e6533bc6f9b79a8bb5f8305296fa5d637e4129bb299e8a8d31d912398f77cbaf0373ca6fa6ac68e2ff25c197f285",
+          "sha256": "8a8eb5c2533708805b763decf79820ab49b5e3bd0d34a6890dff35730fd3c3be",
+          "sha1": "b0f7fe1909bdd9a029f3345bd5b2a3ebca1c1eef",
+          "md5": "22dce8989354cfcd36591038b143997f"
+        }
+      ]
+    }
+  ]
+}

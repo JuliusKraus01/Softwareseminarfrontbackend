@@ -1,0 +1,150 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../kotlin-web/1.0.0-pre.814/kotlin-web-1.0.0-pre.814.module",
+    "group": "org.jetbrains.kotlin-wrappers",
+    "module": "kotlin-web",
+    "version": "1.0.0-pre.814",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.10.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "jsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin-wrappers",
+          "module": "kotlin-js",
+          "version": {
+            "requires": "1.0.0-pre.814"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "kotlin-web-js-1.0.0-pre.814.klib",
+          "url": "kotlin-web-js-1.0.0-pre.814.klib",
+          "size": 523142,
+          "sha512": "e4e4675703bfc7f4ca2e1c5494be97f603f8c744011103b048d0fd31404d29433f2ba6f67c007ba608fb176bbc84382313993b4ab595d4b268af7fd9b6adb1b0",
+          "sha256": "fe1a245cd1ced528604056ce170088d31b90e48aad549fdaccd8b7597caec7f2",
+          "sha1": "3c32786155f075e80a03340d1ffc9bb8956570d2",
+          "md5": "4f49325865596b793596ef3a5e6c20f9"
+        }
+      ]
+    },
+    {
+      "name": "jsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-js-plain-objects"
+        },
+        {
+          "group": "org.jetbrains.kotlin-wrappers",
+          "module": "kotlin-js",
+          "version": {
+            "requires": "1.0.0-pre.814"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.9.0"
+          }
+        },
+        {
+          "group": "io.github.turansky.seskar",
+          "module": "seskar-core",
+          "version": {
+            "requires": "3.41.0"
+          }
+        },
+        {
+          "group": "io.github.turansky.seskar",
+          "module": "seskar-react",
+          "version": {
+            "requires": "3.41.0"
+          }
+        }
+      ],
+      "dependencyConstraints": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-js-plain-objects",
+          "version": {
+            "requires": "2.0.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "kotlin-web-js-1.0.0-pre.814.klib",
+          "url": "kotlin-web-js-1.0.0-pre.814.klib",
+          "size": 523142,
+          "sha512": "e4e4675703bfc7f4ca2e1c5494be97f603f8c744011103b048d0fd31404d29433f2ba6f67c007ba608fb176bbc84382313993b4ab595d4b268af7fd9b6adb1b0",
+          "sha256": "fe1a245cd1ced528604056ce170088d31b90e48aad549fdaccd8b7597caec7f2",
+          "sha1": "3c32786155f075e80a03340d1ffc9bb8956570d2",
+          "md5": "4f49325865596b793596ef3a5e6c20f9"
+        }
+      ]
+    },
+    {
+      "name": "jsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "files": [
+        {
+          "name": "kotlin-web-js-1.0.0-pre.814-sources.jar",
+          "url": "kotlin-web-js-1.0.0-pre.814-sources.jar",
+          "size": 159975,
+          "sha512": "120fe1ae134bb3df0c7e360a739d2c63d2317c58c7a8659e997bfb6f46f12a0243a89a0952128f57e41cedeec9fc2a8c9efa6ee4922496ac84b6be05b00a8500",
+          "sha256": "0afee0ff9e82ea324c7140fd746f8161c5baac538e88622a9cd68134debdb3c9",
+          "sha1": "c61f77f8b876215487a828e5f6144de51ff4bed2",
+          "md5": "3c823144d774b3959965e39b79403a14"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../md/0.5.1/md-0.5.1.module",
+    "group": "org.kotlincrypto.hash",
+    "module": "md",
+    "version": "0.5.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.6"
+    }
+  },
+  "variants": [
+    {
+      "name": "jsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-dom-api-compat",
+          "version": {
+            "requires": "1.9.23"
+          }
+        },
+        {
+          "group": "org.kotlincrypto.core",
+          "module": "digest",
+          "version": {
+            "requires": "0.5.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "1.9.23"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "md-js-0.5.1.klib",
+          "url": "md-js-0.5.1.klib",
+          "size": 12934,
+          "sha512": "7394a692b361937c6d75c33adcc687516b98e92d9c5c79b938842cdf98ec9e06ba426260d0727194b582b85df28c6fbf52de08c0c3955d1508bb13c1261132c6",
+          "sha256": "fbb70896b78477574a1061490b2a4eaa73b1f62661306f353e9d7326122558b4",
+          "sha1": "af9e410756c9dbaf4695a59361ba0af2d25ba3c0",
+          "md5": "281ea84fc12a0ded161ffbaeb62f2ba4"
+        }
+      ]
+    },
+    {
+      "name": "jsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-dom-api-compat",
+          "version": {
+            "requires": "1.9.23"
+          }
+        },
+        {
+          "group": "org.kotlincrypto.core",
+          "module": "digest",
+          "version": {
+            "requires": "0.5.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "1.9.23"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "md-js-0.5.1.klib",
+          "url": "md-js-0.5.1.klib",
+          "size": 12934,
+          "sha512": "7394a692b361937c6d75c33adcc687516b98e92d9c5c79b938842cdf98ec9e06ba426260d0727194b582b85df28c6fbf52de08c0c3955d1508bb13c1261132c6",
+          "sha256": "fbb70896b78477574a1061490b2a4eaa73b1f62661306f353e9d7326122558b4",
+          "sha1": "af9e410756c9dbaf4695a59361ba0af2d25ba3c0",
+          "md5": "281ea84fc12a0ded161ffbaeb62f2ba4"
+        }
+      ]
+    },
+    {
+      "name": "jsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "files": [
+        {
+          "name": "md-js-0.5.1-sources.jar",
+          "url": "md-js-0.5.1-sources.jar",
+          "size": 3124,
+          "sha512": "499fed9d1a43d7dae4353e185f2715201059a3965d787b9e480d826f68dda2b281a3730083c31f57d2e8287f144fdbce7fb7aa27ef302a042d63c91376d8a661",
+          "sha256": "d00bddca1f6410196e958907ff45db97e95fc07227526241363a9012a8fe00f6",
+          "sha1": "2cdcc50c91944ee7990bbb6458e1379b0fe82adc",
+          "md5": "e3ae4fcdaf8e64f56c06286ff2e7f8fc"
+        }
+      ]
+    }
+  ]
+}

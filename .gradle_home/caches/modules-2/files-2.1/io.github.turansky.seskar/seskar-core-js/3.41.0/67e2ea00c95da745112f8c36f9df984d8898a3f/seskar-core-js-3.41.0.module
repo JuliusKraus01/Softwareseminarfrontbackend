@@ -1,0 +1,115 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../seskar-core/3.41.0/seskar-core-3.41.0.module",
+    "group": "io.github.turansky.seskar",
+    "module": "seskar-core",
+    "version": "3.41.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.10.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "jsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "seskar-core-js-3.41.0.klib",
+          "url": "seskar-core-js-3.41.0.klib",
+          "size": 13973,
+          "sha512": "1ed447d9effaa601415058246e22867ddfc973010eb984a8d7d1b51899bda25111a31e58a5abb0937b2715cf1a448c17d43c7719db4c99507c72ca0dec3f9fe7",
+          "sha256": "83874f7e76e40704bfc7df240703eaa11876f5baace4ab14102c7551b9130828",
+          "sha1": "5a196cc5855fe56784657d336fb329004fab841e",
+          "md5": "3f05f14d9b986a774e78ee2856bb8fa7"
+        }
+      ]
+    },
+    {
+      "name": "jsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-js-plain-objects"
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.20"
+          }
+        }
+      ],
+      "dependencyConstraints": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-js-plain-objects",
+          "version": {
+            "requires": "2.0.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "seskar-core-js-3.41.0.klib",
+          "url": "seskar-core-js-3.41.0.klib",
+          "size": 13973,
+          "sha512": "1ed447d9effaa601415058246e22867ddfc973010eb984a8d7d1b51899bda25111a31e58a5abb0937b2715cf1a448c17d43c7719db4c99507c72ca0dec3f9fe7",
+          "sha256": "83874f7e76e40704bfc7df240703eaa11876f5baace4ab14102c7551b9130828",
+          "sha1": "5a196cc5855fe56784657d336fb329004fab841e",
+          "md5": "3f05f14d9b986a774e78ee2856bb8fa7"
+        }
+      ]
+    },
+    {
+      "name": "jsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "files": [
+        {
+          "name": "seskar-core-js-3.41.0-sources.jar",
+          "url": "seskar-core-js-3.41.0-sources.jar",
+          "size": 4014,
+          "sha512": "c059ded015dbbc9943314b3499749462967da06c8dfcfb067f7d81b5f895fb45f638f482e7ead3f52f1b7ea422ba3d14e6f1b3bdddb4f25e2b9969020b295cca",
+          "sha256": "955f0cbd180f7443a33692339f49edfeab1a4195e7399411561e40d734044ffa",
+          "sha1": "f4108a9316af2285336ccabc29c4c8f11f14612f",
+          "md5": "e34af1ef829c538bb89357bbcd09adfd"
+        }
+      ]
+    }
+  ]
+}

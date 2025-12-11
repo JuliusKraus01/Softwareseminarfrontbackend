@@ -1,0 +1,144 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../kotlinx-serialization-core/1.7.1/kotlinx-serialization-core-1.7.1.module",
+    "group": "org.jetbrains.kotlinx",
+    "module": "kotlinx-serialization-core",
+    "version": "1.7.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.7"
+    }
+  },
+  "variants": [
+    {
+      "name": "jsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib-js",
+          "version": {
+            "requires": "2.0.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-dom-api-compat",
+          "version": {
+            "requires": "2.0.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib-common",
+          "version": {
+            "requires": "2.0.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "kotlinx-serialization-core-js-1.7.1.klib",
+          "url": "kotlinx-serialization-core-js-1.7.1.klib",
+          "size": 324292,
+          "sha512": "d07ef6287893421fb0a9ddd5075c9b914588b28059af9cf21548dea8c2cfccd1872537aed5c43c0ef94d8d1586d864804caca7c696445a5abb13dae3d532def9",
+          "sha256": "e7b4bbd5a22208db0d6d8c4c053fb50e0784b06feddb7d4e0d9d779c08d88d63",
+          "sha1": "ae062cc98977062d0ca101b73905e615b5dd17a2",
+          "md5": "69149bd30a11d3c16ec7959a627136d6"
+        }
+      ]
+    },
+    {
+      "name": "jsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib-js",
+          "version": {
+            "requires": "2.0.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-dom-api-compat",
+          "version": {
+            "requires": "2.0.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib-common",
+          "version": {
+            "requires": "2.0.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "kotlinx-serialization-core-js-1.7.1.klib",
+          "url": "kotlinx-serialization-core-js-1.7.1.klib",
+          "size": 324292,
+          "sha512": "d07ef6287893421fb0a9ddd5075c9b914588b28059af9cf21548dea8c2cfccd1872537aed5c43c0ef94d8d1586d864804caca7c696445a5abb13dae3d532def9",
+          "sha256": "e7b4bbd5a22208db0d6d8c4c053fb50e0784b06feddb7d4e0d9d779c08d88d63",
+          "sha1": "ae062cc98977062d0ca101b73905e615b5dd17a2",
+          "md5": "69149bd30a11d3c16ec7959a627136d6"
+        }
+      ]
+    },
+    {
+      "name": "jsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "files": [
+        {
+          "name": "kotlinx-serialization-core-js-1.7.1-sources.jar",
+          "url": "kotlinx-serialization-core-js-1.7.1-sources.jar",
+          "size": 101040,
+          "sha512": "5b20512f30d7441c528d5eb52703815473c33bf5f216b7bf41ee1cf94ddd3f33658dcf8c60cc1f9de42dc305cd93be8af355e1db31c6d95ab0f073d2e4efffed",
+          "sha256": "d07002738948c34806b58986aa39ab4e268497cab1a4525152416c3212437836",
+          "sha1": "90944b6e2ca4054e88db305e2b54542128f77ce7",
+          "md5": "df9df22ff50c1502e9c4be2d60c5346f"
+        }
+      ]
+    }
+  ]
+}

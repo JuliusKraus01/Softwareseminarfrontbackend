@@ -1,0 +1,106 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.kotlincrypto.hash",
+    "module": "bom",
+    "version": "0.5.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.6"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "platform",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencyConstraints": [
+        {
+          "group": "org.kotlincrypto.hash",
+          "module": "md",
+          "version": {
+            "requires": "0.5.1"
+          }
+        },
+        {
+          "group": "org.kotlincrypto.hash",
+          "module": "md5",
+          "version": {
+            "requires": "0.5.1"
+          }
+        },
+        {
+          "group": "org.kotlincrypto.hash",
+          "module": "sha1",
+          "version": {
+            "requires": "0.5.1"
+          }
+        },
+        {
+          "group": "org.kotlincrypto.hash",
+          "module": "sha2",
+          "version": {
+            "requires": "0.5.1"
+          }
+        },
+        {
+          "group": "org.kotlincrypto.hash",
+          "module": "sha3",
+          "version": {
+            "requires": "0.5.1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "platform",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencyConstraints": [
+        {
+          "group": "org.kotlincrypto.hash",
+          "module": "md",
+          "version": {
+            "requires": "0.5.1"
+          }
+        },
+        {
+          "group": "org.kotlincrypto.hash",
+          "module": "md5",
+          "version": {
+            "requires": "0.5.1"
+          }
+        },
+        {
+          "group": "org.kotlincrypto.hash",
+          "module": "sha1",
+          "version": {
+            "requires": "0.5.1"
+          }
+        },
+        {
+          "group": "org.kotlincrypto.hash",
+          "module": "sha2",
+          "version": {
+            "requires": "0.5.1"
+          }
+        },
+        {
+          "group": "org.kotlincrypto.hash",
+          "module": "sha3",
+          "version": {
+            "requires": "0.5.1"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.jetbrains.kotlin",
+    "module": "kotlin-js-plain-objects",
+    "version": "2.0.20",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.8"
+    }
+  },
+  "variants": [
+    {
+      "name": "jsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "files": [
+        {
+          "name": "kotlin-js-plain-objects-2.0.20.klib",
+          "url": "kotlin-js-plain-objects-2.0.20.klib",
+          "size": 3307,
+          "sha512": "44749afd83fec3adba5af2af0e64244ba8e53b851e391dda20058f9a120910aa8ce8845763a6074ba36e1b75fabc179249f58a696e5c925497035dc7baf68619",
+          "sha256": "04ca0749052a49d76d2535cf5e0140961e1d50a58a74b5b0b9f00fc0e0f363eb",
+          "sha1": "f6bb4c620d185f97f176933e84173753909ce5f1",
+          "md5": "764c4e4cc3f0c569435b26bd8ed1187a"
+        }
+      ]
+    },
+    {
+      "name": "jsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "files": [
+        {
+          "name": "kotlin-js-plain-objects-2.0.20.klib",
+          "url": "kotlin-js-plain-objects-2.0.20.klib",
+          "size": 3307,
+          "sha512": "44749afd83fec3adba5af2af0e64244ba8e53b851e391dda20058f9a120910aa8ce8845763a6074ba36e1b75fabc179249f58a696e5c925497035dc7baf68619",
+          "sha256": "04ca0749052a49d76d2535cf5e0140961e1d50a58a74b5b0b9f00fc0e0f363eb",
+          "sha1": "f6bb4c620d185f97f176933e84173753909ce5f1",
+          "md5": "764c4e4cc3f0c569435b26bd8ed1187a"
+        }
+      ]
+    },
+    {
+      "name": "commonFakeApiElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.platform.type": "common"
+      }
+    },
+    {
+      "name": "jsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "files": [
+        {
+          "name": "kotlin-js-plain-objects-2.0.20-sources.jar",
+          "url": "kotlin-js-plain-objects-2.0.20-sources.jar",
+          "size": 711,
+          "sha512": "e2beaa31917ab4c5d8408d532a612faa8abc3bddd5114252614cb6497e79d7f38d3e0ff12f205dc4f131c2454e524b8b853ffa78ad86931a9693261491845ba6",
+          "sha256": "a665bab325eb3bfbd7ea0d26bad48fa7c1f59b19260061ed717df8fcb3349764",
+          "sha1": "33e0b1e46b59e7c3cd4bba9732f043e2f65ce13e",
+          "md5": "ae151c13f42d77f68431cfed72cedaad"
+        }
+      ]
+    }
+  ]
+}

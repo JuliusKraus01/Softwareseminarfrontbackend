@@ -1,0 +1,113 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../common/0.5.1/common-0.5.1.module",
+    "group": "org.kotlincrypto.core",
+    "module": "common",
+    "version": "0.5.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.6"
+    }
+  },
+  "variants": [
+    {
+      "name": "jsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-dom-api-compat",
+          "version": {
+            "requires": "1.9.23"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "1.9.23"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "common-js-0.5.1.klib",
+          "url": "common-js-0.5.1.klib",
+          "size": 7189,
+          "sha512": "ca50fe957956ce4a9924f34007eda97f643b612f29ede9ebc9098e43b777b1ce985090e5a7809f450d5ad84da5b28f2d1d4433ba8a24c603044c103a5f4a1e1f",
+          "sha256": "d02e5d01eef63f4dc5f3ce47568f37eb5eeda5f558f451522ff4bed4d1ed2991",
+          "sha1": "f9fbd7572a877bb9c17d91f4133b25211c3f9eb9",
+          "md5": "7d968207954256cb13d99c69371810f3"
+        }
+      ]
+    },
+    {
+      "name": "jsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-dom-api-compat",
+          "version": {
+            "requires": "1.9.23"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "1.9.23"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "common-js-0.5.1.klib",
+          "url": "common-js-0.5.1.klib",
+          "size": 7189,
+          "sha512": "ca50fe957956ce4a9924f34007eda97f643b612f29ede9ebc9098e43b777b1ce985090e5a7809f450d5ad84da5b28f2d1d4433ba8a24c603044c103a5f4a1e1f",
+          "sha256": "d02e5d01eef63f4dc5f3ce47568f37eb5eeda5f558f451522ff4bed4d1ed2991",
+          "sha1": "f9fbd7572a877bb9c17d91f4133b25211c3f9eb9",
+          "md5": "7d968207954256cb13d99c69371810f3"
+        }
+      ]
+    },
+    {
+      "name": "jsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "files": [
+        {
+          "name": "common-js-0.5.1-sources.jar",
+          "url": "common-js-0.5.1-sources.jar",
+          "size": 4424,
+          "sha512": "524b0b139b50e8dc3e2907b2ad1e6fa384b5b2632dae85b780ffdee0a36b871a856e106eaca561ae24846e11db664697f94730de44700571127f17ea71f232b7",
+          "sha256": "6449adaa23adda8a3e08345a6adc3b6149badefdc7186c469b1416c5df1cbe47",
+          "sha1": "0b10f2421fa8e6202131ea4406f77fe5b92df418",
+          "md5": "ef1cf77522c7f7335ce00d28afe1c60e"
+        }
+      ]
+    }
+  ]
+}

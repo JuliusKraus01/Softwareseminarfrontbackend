@@ -1,0 +1,19 @@
+[
+  {
+    "issuerId": "pk_oem_alpha",
+    "name": "OEM Alpha",
+    "status": "active",
+    "addedAt": "2025-01-01T00:00:00Z",
+    "meta": {
+      "contact": "sec@oem-alpha.example"
+    }
+  },
+  {
+    "issuerId": "pk_oem_beta",
+    "name": "OEM Beta",
+    "status": "revoked",
+    "addedAt": "2025-01-05T12:00:00Z",
+    "revokedAt": "2025-02-01T08:00:00Z",
+    "reason": "key compromised"
+  }
+]

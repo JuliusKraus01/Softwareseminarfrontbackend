@@ -1,0 +1,36 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.jetbrains.kotlin-wrappers",
+    "module": "kotlin-wrappers-catalog",
+    "version": "0.0.1-pre.814",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.10.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "versionCatalogElements",
+      "attributes": {
+        "org.gradle.category": "platform",
+        "org.gradle.usage": "version-catalog"
+      },
+      "files": [
+        {
+          "name": "kotlin-wrappers-catalog-0.0.1-pre.814.toml",
+          "url": "kotlin-wrappers-catalog-0.0.1-pre.814.toml",
+          "size": 5736,
+          "sha512": "24ec11e6b402a084f71316faf22ece9c9658e9cbadb369420e48c179d80500c661e6fc98f1fabda61889242ee4c69a618a984a41ef14962e252389141cf331c5",
+          "sha256": "80989a9a981c0d4b14175813cb2c5c36122101c298b6669d0c0d94ac04055852",
+          "sha1": "1c91d3f8b5c89453ff6717a84e851d9b28be249e",
+          "md5": "750520eeb81b4cc6cf66f9dc21d2ab4e"
+        }
+      ]
+    }
+  ]
+}

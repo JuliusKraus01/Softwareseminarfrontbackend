@@ -1,0 +1,130 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../bignum/0.3.10/bignum-0.3.10.module",
+    "group": "com.ionspin.kotlin",
+    "module": "bignum",
+    "version": "0.3.10",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.9"
+    }
+  },
+  "variants": [
+    {
+      "name": "jsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-dom-api-compat",
+          "version": {
+            "requires": "2.0.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bignum-js-0.3.10.klib",
+          "url": "bignum-js-0.3.10.klib",
+          "size": 437561,
+          "sha512": "dda3293895b57c228255efabcdc140992daa00bf1fee93d0f1ec467b030a284aa572007507e987d515556cac105652ca50d3bbfc52b6cabb1158c41a3f8ff712",
+          "sha256": "e324f08f897767d98ec88acd908ff741fc022fea2f84d70388e4434a771f0497",
+          "sha1": "14f74d1f8d44232ff5350539c9894e760670e9f9",
+          "md5": "0e3ad75945d422fef137e0e35b05ae65"
+        }
+      ]
+    },
+    {
+      "name": "jsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-dom-api-compat",
+          "version": {
+            "requires": "2.0.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib-js",
+          "version": {
+            "requires": "2.0.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib-common",
+          "version": {
+            "requires": "2.0.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bignum-js-0.3.10.klib",
+          "url": "bignum-js-0.3.10.klib",
+          "size": 437561,
+          "sha512": "dda3293895b57c228255efabcdc140992daa00bf1fee93d0f1ec467b030a284aa572007507e987d515556cac105652ca50d3bbfc52b6cabb1158c41a3f8ff712",
+          "sha256": "e324f08f897767d98ec88acd908ff741fc022fea2f84d70388e4434a771f0497",
+          "sha1": "14f74d1f8d44232ff5350539c9894e760670e9f9",
+          "md5": "0e3ad75945d422fef137e0e35b05ae65"
+        }
+      ]
+    },
+    {
+      "name": "jsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "files": [
+        {
+          "name": "bignum-js-0.3.10-sources.jar",
+          "url": "bignum-js-0.3.10-sources.jar",
+          "size": 88475,
+          "sha512": "7708f657ed481e2e11d9d55afd5d9c38111d58b62b6d498fd0e5d3d09dc5f64173eb4f87005156ca21383e6c34f3e43e728d70a6c24d713cbd0fbff2234072a4",
+          "sha256": "14c62a7db9fde82a3f171562c0d4cff054ab4f80c5835e976fa9aa4c790776b9",
+          "sha1": "5b91dfb339cc5c3ba6ab17fdd3e80be4f1fc4aac",
+          "md5": "18ce350eb856648b22487667d4f02185"
+        }
+      ]
+    }
+  ]
+}
