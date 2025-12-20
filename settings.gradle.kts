@@ -30,3 +30,6 @@ dependencyResolutionManagement {
 
 include(":wallet")
 include(":aggregator")
+include(":agent-service")
+include(":aggregator-service")
+include(":tso-service")

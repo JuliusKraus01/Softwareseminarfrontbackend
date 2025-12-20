@@ -1,0 +1,16 @@
+FROM gradle:8.10.0-jdk21
+
+WORKDIR /app
+COPY . .
+
+ARG SERVICE_NAME
+ENV SERVICE_NAME=${SERVICE_NAME}
+
+# Ensure gradlew is executable (Windows checkouts can lose the bit)
+RUN chmod +x gradlew
+RUN sed -i 's/\r$//' gradlew
+
+EXPOSE 8081 8082 8083
+
+# Run the Kotlin/JS Node server (include quick sanity listing), upgrading package-lock if needed
+CMD ["bash", "-lc", "ls -la /app && pwd && bash gradlew --no-daemon kotlinUpgradePackageLock && bash gradlew --no-daemon :${SERVICE_NAME}:run"]

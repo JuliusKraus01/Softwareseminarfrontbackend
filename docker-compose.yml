@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  agent:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        SERVICE_NAME: agent-service
+    ports:
+      - "8081:8081"
+    environment:
+      AGGREGATOR_URL: http://aggregator:8082
+    depends_on:
+      - aggregator
+    volumes:
+      - ./kotlin/snarkjs_ceremony:/app/kotlin/snarkjs_ceremony:ro
+
+  aggregator:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        SERVICE_NAME: aggregator-service
+    ports:
+      - "8082:8082"
+    environment:
+      TSO_URL: http://tso:8083
+    depends_on:
+      - tso
+    volumes:
+      - ./kotlin/snarkjs_ceremony:/app/kotlin/snarkjs_ceremony:ro
+      - ./kotlin/oem_whitelist.json:/app/config/oem_whitelist.json:ro
+
+  tso:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        SERVICE_NAME: tso-service
+    ports:
+      - "8083:8083"
+    volumes:
+      - ./kotlin/snarkjs_ceremony:/app/kotlin/snarkjs_ceremony:ro
